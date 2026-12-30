@@ -1,0 +1,23 @@
+{
+  "K_max_error": 3.0253577421035516e-15,
+  "X_max_error": 2.0605739337042905e-13,
+  "h_interior_points": 42,
+  "max_clock_and_range_error": {
+    "52": 6.838973831690964e-14,
+    "64": 3.108624468950438e-14
+  },
+  "metric_max_error": 1.033895191682177e-15,
+  "number_of_field_points": 90,
+  "time_samples": [
+    40,
+    50,
+    55,
+    61,
+    64,
+    67,
+    70,
+    78,
+    87,
+    92
+  ]
+}

@@ -1,0 +1,8 @@
+Boundary and gauge checks {'boundary_monomials': 1521, 'pure_gauge_cases': 1014}
+Mass, sign, optical, delay and concentration checks passed.
+D check, absolute errors [1.4432899320127035e-15, 9.992007221626409e-16, 4.440892098500626e-16]
+Matter volumes, relative errors [4.989342272665453e-13, 3.5860203695392556e-14, 4.463096558993129e-14, 9.248157795127554e-14]
+Late-switch volume relative errors [5.235811784132238e-13, 9.00390872971002e-14, 4.707345624410664e-14]
+Flux on 90 cones, max absolute error 2.220446049250313e-16
+Matching files after EOL normalization 6 of 6
+Internal consistency and selected examples only.

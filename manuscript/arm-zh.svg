@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="166" viewBox="0 0 672 166" role="img">
+<title>两个光程与两只钟</title>
+<style>text{font-family:Arial,"Microsoft YaHei","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="672" height="166" fill="white"/>
+<path d="M151.00,31.00 L151.00,149.00" stroke="#d9e2e6" stroke-width="3"/>
+<path d="M526.00,31.00 L526.00,149.00" stroke="#d9e2e6" stroke-width="3"/>
+<text x="151.00" y="17.00" fill="#132f43" font-size="14" font-weight="600" text-anchor="middle">A   发射钟</text>
+<text x="526.00" y="17.00" fill="#132f43" font-size="14" font-weight="600" text-anchor="middle">B   反射端</text>
+<path d="M209.00,13.00 L458.00,13.00" stroke="#d9e2e6" stroke-width="1"/>
+<rect x="293.00" y="1.00" width="90.00" height="23.00" fill="white"/>
+<text x="338.00" y="17.00" fill="#496173" font-size="14" font-weight="600" text-anchor="middle">30 m</text>
+<path d="M151.00,40.00 L526.00,90.00" stroke="#007768" stroke-width="2.4"/>
+<path d="M526.00,90.00 L151.00,140.00" stroke="#ae4823" stroke-width="2.4"/>
+<path d="M404,73.8 l-14,-7 l-1,10 Z" fill="#007768"/>
+<path d="M269,124.3 l14,-7 l1,10 Z" fill="#ae4823"/>
+<circle cx="151.00" cy="40.00" r="5" fill="#007768" stroke="white" stroke-width=".9"/>
+<circle cx="526.00" cy="90.00" r="5" fill="#132f43" stroke="white" stroke-width=".9"/>
+<circle cx="151.00" cy="140.00" r="5" fill="#ae4823" stroke="white" stroke-width=".9"/>
+<text x="137.00" y="45.00" fill="#007768" font-size="14" font-weight="600" text-anchor="end">发射   u</text>
+<text x="540.00" y="95.00" fill="#132f43" font-size="14" font-weight="600" text-anchor="start">反射   u + 3</text>
+<text x="137.00" y="145.00" fill="#ae4823" font-size="14" font-weight="600" text-anchor="end">接收   u + 6</text>
+<text x="337.00" y="52.00" fill="#007768" font-size="13" font-weight="400" text-anchor="middle">去程</text>
+<text x="337.00" y="137.00" fill="#ae4823" font-size="13" font-weight="400" text-anchor="middle">回程</text>
+<path d="M19.00,45.00 L19.00,130.00" stroke="#496173" stroke-width="1.1"/>
+<path d="M15,127 L19,134 L23,127" fill="#496173"/>
+<text x="19.00" y="36.00" fill="#496173" font-size="15" font-weight="400" text-anchor="middle">s</text>
+</svg>

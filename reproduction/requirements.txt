@@ -1,0 +1,4 @@
+# Python 3.12. The --exact-only option requires only Python's standard library.
+numpy==2.3.5
+scipy==1.16.3
+mpmath==1.3.0

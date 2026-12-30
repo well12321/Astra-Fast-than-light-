@@ -1,0 +1,73 @@
+{
+  "angular_frequency": 1770349217395538.5,
+  "assumed_mass_energy": 89875517873681764000000,
+  "coherent_homodyne": {
+    "free_plateau_mean": {
+      "phase_rad": -4.920232213316869e-21,
+      "photons_snr_one": 1.0326872346003753e+40,
+      "probe_energy_J": 1.927986164382048e+21,
+      "ratio_to_total_mass_energy": 0.021451739138702866,
+      "shift_s": -2.7792438717572923e-36
+    },
+    "near_plateau_fundamental": {
+      "phase_rad": 2.179030643747909e-31,
+      "photons_snr_one": 5.265181335634455e+60,
+      "probe_energy_J": 9.829885010628689e+41,
+      "ratio_to_total_mass_energy": 1.0937222108076636e+19,
+      "shift_s": 1.2308479153924247e-46
+    },
+    "single_far_u67": {
+      "phase_rad": 1.2074161783865199e-21,
+      "photons_snr_one": 1.7148495632940558e+41,
+      "probe_energy_J": 3.201556213006698e+22,
+      "ratio_to_total_mass_energy": 0.35622116998607134,
+      "shift_s": 6.8202147153928115e-37
+    },
+    "single_free_u67": {
+      "phase_rad": -2.692648656497067e-20,
+      "photons_snr_one": 3.4481061737084e+38,
+      "probe_energy_J": 6.437477653921705e+19,
+      "ratio_to_total_mass_energy": 0.0007162659872479902,
+      "shift_s": -1.5209703430481223e-35
+    },
+    "single_near_u67": {
+      "phase_rad": -2.683255950496352e-22,
+      "photons_snr_one": 3.472288535277775e+42,
+      "probe_energy_J": 6.482625165158135e+23,
+      "ratio_to_total_mass_energy": 7.212893253387797,
+      "shift_s": -1.5156647762659182e-37
+    }
+  },
+  "equal_mass_preparation_test": {
+    "mass_if_both_widths_below_sampled_peak_kg": 1449445191608.113,
+    "ratio_to_sampled_free_displacement": 1702612.810716584,
+    "reduced_mass_kg": 0.5,
+    "separation_s": 2.0013845711889122e-07,
+    "two_width_max_at_least_m": 4.594130782909499e-21
+  },
+  "hbar": 1.0545718176461565e-34,
+  "lambda_m": 1.064e-06,
+  "seconds_per_coefficient": 2.362347060170205e-36,
+  "single": {
+    "joint_peak_s": [
+      1.5692879653244792e-38,
+      1.5693024774587046e-38
+    ],
+    "max_residual_for_positive_joint_bound_m": 2.352303482172222e-30,
+    "near_joint_peak_s": [
+      2.2092911193151525e-37,
+      2.209291976658147e-37
+    ]
+  },
+  "train": {
+    "joint_peak_s": [
+      1.0581651619114806e-39,
+      1.0583727224488812e-39
+    ],
+    "max_residual_for_positive_joint_bound_m": 1.5861496742970537e-31,
+    "near_joint_peak_s": [
+      2.3358097729033208e-38,
+      2.3358269192907526e-38
+    ]
+  }
+}

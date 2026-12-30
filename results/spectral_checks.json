@@ -1,0 +1,65 @@
+{
+  "central_tail": 2.703934221363388e-50,
+  "decimal_precision": 80,
+  "lattice_relative_error": 1.9940875892815666e-16,
+  "lattice_tail": 1.5253568498110228e-60,
+  "series": {
+    "causal_E": {
+      "fundamental_amplitude": 8.971346430775449e-11,
+      "mean": 0.0,
+      "ripple_at_least": 8.971346428958454e-11,
+      "ripple_at_most": 8.971346432592445e-11,
+      "upper_other_modes": 1.8169957098609922e-20
+    },
+    "causal_O": {
+      "fundamental_amplitude": 8.800213526597908e-11,
+      "mean": 0.0,
+      "ripple_at_least": 8.800213524051589e-11,
+      "ripple_at_most": 8.800213529144227e-11,
+      "upper_other_modes": 2.5463187160854577e-20
+    },
+    "far_E": {
+      "fundamental_amplitude": 2.404595391640653e-10,
+      "mean": 0.0,
+      "ripple_at_least": 2.404595391215575e-10,
+      "ripple_at_most": 2.4045953920657315e-10,
+      "upper_other_modes": 4.2507830842254737e-20
+    },
+    "far_O": {
+      "fundamental_amplitude": 1.4327950529462673e-10,
+      "mean": 0.0,
+      "ripple_at_least": 1.4327950526501072e-10,
+      "ripple_at_most": 1.4327950532424272e-10,
+      "upper_other_modes": 2.961599523085591e-20
+    },
+    "free_E": {
+      "fundamental_amplitude": 7.104463322838343e-11,
+      "mean": -1.1764756832795984,
+      "ripple_at_least": 7.104463321021346e-11,
+      "ripple_at_most": 7.104463324655338e-11,
+      "upper_other_modes": 1.8169956109184024e-20
+    },
+    "free_O": {
+      "fundamental_amplitude": 8.531259275832184e-11,
+      "mean": -0.5882378416397992,
+      "ripple_at_least": 8.531259273979111e-11,
+      "ripple_at_most": 8.531259277685258e-11,
+      "upper_other_modes": 1.8530732696945906e-20
+    },
+    "near_E": {
+      "fundamental_amplitude": 5.2102755608811484e-11,
+      "mean": 0.0,
+      "ripple_at_least": 5.210275559064154e-11,
+      "ripple_at_most": 5.2102755626981437e-11,
+      "upper_other_modes": 1.8169949748835395e-20
+    },
+    "near_O": {
+      "fundamental_amplitude": 3.04385753407668e-11,
+      "mean": 0.0,
+      "ripple_at_least": 3.043857532496835e-11,
+      "ripple_at_most": 3.043857535656525e-11,
+      "upper_other_modes": 1.5798449996935608e-20
+    }
+  },
+  "terms": 24
+}

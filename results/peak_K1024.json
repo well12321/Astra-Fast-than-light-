@@ -1,0 +1,94 @@
+{
+  "Xi_16_scaled": 5.203846888971317e-08,
+  "Xi_2_scaled": 0.18642055292778867,
+  "single": {
+    "H_integer": "162717614192085558240",
+    "K": 1024,
+    "allowed_sum": "-39",
+    "array_start": 5120,
+    "control_max_abs": 3.4597981295942377,
+    "control_max_slope": 6.773599549591228,
+    "count": 45,
+    "far": {
+      "E": {
+        "lower": "0.426100076651",
+        "upper": "0.426100112942",
+        "witness_time": 63.01953125
+      },
+      "O": {
+        "lower": "0.778549500750",
+        "upper": "0.778549537041",
+        "witness_time": 56.310546875
+      }
+    },
+    "first_t": "0",
+    "lower": "0.006642918781",
+    "max_E_scaled": "162718042817762900839",
+    "max_O_scaled": "162718042817762900838",
+    "near": {
+      "E": {
+        "lower": "0.043904494285",
+        "upper": "0.043904530576",
+        "witness_time": 77.0869140625
+      },
+      "O": {
+        "lower": "0.093521022231",
+        "upper": "0.093521058523",
+        "witness_time": 73.59375
+      }
+    },
+    "relative_gap": 9.247322107832641e-06,
+    "roundoff_scale": "10000000000000000000000",
+    "smoothed_p_accel_bound": 23156.185085235382,
+    "smoothed_q_accel_bound": 23156.261191107424,
+    "sqrt6_continuum_correction": 1.076064038863719e-07,
+    "sqrt6_node_bound": 6.237394128949309e-13,
+    "target_sum": "-24",
+    "upper": "0.006642980212"
+  },
+  "train": {
+    "H_integer": "175551832214780768046",
+    "K": 1024,
+    "allowed_sum": "-1713",
+    "array_start": 5717,
+    "control_max_abs": 0.5519527254795706,
+    "control_max_slope": 0.45839929269912405,
+    "count": 128,
+    "far": {
+      "E": {
+        "lower": "0.017996620367",
+        "upper": "0.017996692949",
+        "witness_time": 307.2421875
+      },
+      "O": {
+        "lower": "0.083033749563",
+        "upper": "0.083033822145",
+        "witness_time": 60.390625
+      }
+    },
+    "first_t": "597/1024",
+    "lower": "0.000447929595",
+    "max_E_scaled": "175551832214780768048",
+    "max_O_scaled": "175551832214780768047",
+    "near": {
+      "E": {
+        "lower": "0.004016395448",
+        "upper": "0.004016468030",
+        "witness_time": 322.796875
+      },
+      "O": {
+        "lower": "0.009887665586",
+        "upper": "0.009887738168",
+        "witness_time": 317.5986328125
+      }
+    },
+    "relative_gap": 0.0001961497527059979,
+    "roundoff_scale": "160000000000000000000000",
+    "smoothed_p_accel_bound": 1567.082672713176,
+    "smoothed_q_accel_bound": 1567.2348844572562,
+    "sqrt6_continuum_correction": 2.152128077727438e-07,
+    "sqrt6_node_bound": 1.2474788257898617e-12,
+    "target_sum": "-1474",
+    "upper": "0.000448017457"
+  }
+}

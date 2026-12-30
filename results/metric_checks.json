@@ -1,0 +1,12 @@
+{
+  "26": {
+    "fermi_vs_exact": 7.993605777301127e-15,
+    "fermi_vs_harmonic": 4.3298697960381105e-15,
+    "harmonic_vs_exact": 6.572520305780927e-14
+  },
+  "38": {
+    "fermi_vs_exact": 1.1546319456101628e-14,
+    "fermi_vs_harmonic": 4.274358644806853e-15,
+    "harmonic_vs_exact": 6.483702463810914e-14
+  }
+}

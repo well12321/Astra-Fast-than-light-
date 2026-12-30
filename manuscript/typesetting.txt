@@ -1,0 +1,4 @@
+# Optional only. Also requires local Chrome or a Playwright Chromium installation.
+latex2mathml==3.81.1
+markdown-it-py==4.4.0
+playwright==1.66.1

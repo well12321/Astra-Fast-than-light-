@@ -1,0 +1,107 @@
+Astra  |  Reference run in a new output directory
+Command (with a new output directory)
+python -I -B -X utf8 reproduction/run.py --out full-check --compare
+After the run all 26 results also matched byte for byte on the same machine.
+Floating-point bit patterns may vary by numerical library and platform.
+This log documents an internal check. It does not constitute external review.
+
+NumPy 2.3.5 SciPy 1.16.3 mpmath 1.3.0
+Python 3.12.14
+1. Matter bound and limiting examples
+Total prescribed matter: DEC sufficient ratio <= 1.4618354695108204e-05
+2. Exact optical, lattice and moment certificates
+Moments: {'a': 1, 'b': 4, 'A_int': -75.2944437298943, 'J': 52.907601765060676, 'J_times_sqrt6_exact': '2285595973598854790403588096/17636230291750230108249301', 'A_int_times_sqrt6_exact': '-1232390308660688645731123200/6682049986315304575175201', 'gamma_O': 0.8947362382069876, 'gamma_E': 0.8166611223401566, 'E_M3_at_gamma_E': -28.05575121652901, 't_w': 66.92023246064734, 't_I': 74.11111111111111, 'free_E_area': -150.5888874597886, 'free_E_mean_train': -1.1764756832795984, 'peak_bound_single_W': 139, 'peak_bound_single': 0.00037554472701396895, 'peak_bound_train_W': 387, 'peak_bound_train': 4.0086396324143956e-05, 'integral_bound_single': 0.007627970266012209, 'integral_bound_train': 0.001913614068470077}
+Sample u = 67: {'u': 67, 'free_O': -3.7549008719523043, 'free_E': -6.438386504218976, 'B': -3.781420434424276, 'near_O': 0.026519562471971868, 'near_E': -0.06415927624778028, 'far_O': -0.39135510639584153, 'far_E': 0.28870502689394933, 'shape': -0.017872088900736174}
+lattice O single 0 4.256607186094986e-23 1
+lattice O single 1 -7.88294532840193e-23 -1
+lattice O single 2 3.6263381423068897e-23 1
+lattice O train 0 -2.266461338942179e-24 -1
+lattice O train 1 -2.6603794913097387e-24 -1
+lattice O train 2 4.9268408302508336e-24 1
+lattice E single 0 2.6084002411122767e-23 1
+lattice E single 1 -7.760045815408835e-23 -1
+lattice E single 2 5.1516455742965e-23 1
+lattice E train 0 -3.2197784839357185e-24 -1
+lattice E train 1 -1.630250150695579e-24 -1
+lattice E train 2 4.850028634630116e-24 1
+Passive rod: early and late signs certified for 0 < c_s/c <= 1/256 337.1810971794778 -1.1039204797954412 -1.13642571990525
+Passive lower bounds elastic 0.002641727591743917 0.005327987888759127
+Passive lower bounds standard_linear_solid 0.0032198951526575485 0.006501135928249415
+Passive lower bounds elastic_loaded 0.00033119092406862834 0.0006624806880087409
+Passive lower bounds standard_linear_solid_loaded 0.00039331367191752786 0.0007867805435039532
+Low-frequency loaded-end comparisons: 768
+All pure-delay roots at u=50,67: [[], [{'lower': '21151717/200000000', 'upper': '52879293/500000000', 'increasing': False, 'ns_lower_millionths': 3527726, 'ns_upper_millionths': 3527727}], [{'lower': '2339057329/1000000000', 'upper': '233905733/100000000', 'increasing': False, 'ns_lower_millionths': 78022554, 'ns_upper_millionths': 78022555}], [{'lower': '94574947/500000000', 'upper': '37829979/200000000', 'increasing': True, 'ns_lower_millionths': 6309361, 'ns_upper_millionths': 6309362}, {'lower': '7763551761/1000000000', 'upper': '3881775881/500000000', 'increasing': False, 'ns_lower_millionths': 258964211, 'ns_upper_millionths': 258964212}]]
+3. Continuous peak enclosure and control knots
+single K 1024 bracket: 0.006642918781 0.006642980212 first t 0 gap 9.247322107832641e-06
+train K 1024 bracket: 0.000447929595 0.000448017457 first t 597/1024 gap 0.0001961497527059979
+4. Direct radial integrals and comparison against the D curves
+single metrics {'invariant_max_difference': 6.217248937900877e-15, 'J_observed': np.float64(52.907601765090895), 'integrated_positive_lower': 0.13726460905042842, 'peak_range_m': 2.6982827534205812e-27, 'near_peak_speed_m_s': 6.230246733380802e-21, 'near_peak_acceleration_m_s2': 3.8134035494414076e-14, 'kinetic_per_kg_J': 1.9407987179401078e-41, 'one_kg_equal_countermass_peak_kinetic_J': 3.8815974358802157e-41, 'witness_difference': 4.368727601899991e-14}
+single sampled E (min, max, signed area, positive area)
+free -7.193866346 1.643862514e-46 -150.5888875 5.173322408e-48
+near -0.09501456171 0.04390444349 7.811418277e-13 0.9416346564
+far -0.197339524 0.4260999194 7.811793373e-13 4.21369128
+half -0.07674720811 0.165543311 7.81175143e-13 1.636041324
+causal -0.5185387411 0.5278871985 8.568926946e-13 7.198061246
+low -0.1660028554 0.02903666215 -1.505888875 0.55317918
+high -0.02402637395 0.06529451785 1.505888875 1.63269122
+train metrics {'invariant_max_difference': 1.2212453270876722e-15, 'J_observed': np.float64(105.81520354566582), 'integrated_positive_lower': 0.014580851640258574, 'peak_range_m': 4.165981759080642e-28, 'near_peak_speed_m_s': 6.610741545453486e-22, 'near_peak_acceleration_m_s2': 1.5970096580245205e-15, 'kinetic_per_kg_J': 2.1850951890392375e-43, 'one_kg_equal_countermass_peak_kinetic_J': 4.370190378078475e-43, 'central': {'free': {'mean': -1.1764756832796044, 'max_abs_from_mean': 7.104405952418347e-11}, 'near': {'mean': 6.105792954569367e-15, 'max_abs_from_mean': 5.2102766979339465e-11}, 'far': {'mean': 6.105792954569367e-15, 'max_abs_from_mean': 2.404590975120524e-10}, 'half': {'mean': 6.105792954569367e-15, 'max_abs_from_mean': 9.567036008892305e-11}, 'causal': {'mean': 6.69343053205651e-15, 'max_abs_from_mean': 8.971276065777856e-11}, 'low': {'mean': -0.011764756832790014, 'max_abs_from_mean': 5.093705492120737e-11}, 'high': {'mean': 0.011764756832802226, 'max_abs_from_mean': 5.3270077585154674e-11}}}
+train sampled E (min, max, signed area, positive area)
+free -1.176475683 1.027414071e-47 -301.1777749 3.233326505e-49
+near -0.004016395499 0.004016395449 1.562952843e-12 0.1012395839
+far -0.01799660242 0.01799660265 1.562954493e-12 0.4521007386
+half -0.006991333542 0.006991333629 1.562964477e-12 0.1754310992
+causal -0.0585230621 0.05852306201 1.713492435e-12 1.176475688
+low -0.0142324226 0.002467665779 -3.011777749 0.05132735958
+high -5.639863094e-49 0.01176475689 3.011777749 3.011777749
+External reference rows 3208 differences {'single': np.float64(3.5083047578154947e-14), 'echo_single': np.float64(3.375077994860476e-14), 'train': np.float64(5.551115123125783e-15), 'echo_train': np.float64(4.884981308350689e-15)}
+5. Harmonic and Fermi calculations independent of input CSVs
+26 {'harmonic_vs_exact': 6.572520305780927e-14, 'fermi_vs_exact': 7.993605777301127e-15, 'fermi_vs_harmonic': 4.3298697960381105e-15}
+38 {'harmonic_vs_exact': 6.483702463810914e-14, 'fermi_vs_exact': 1.1546319456101628e-14, 'fermi_vs_harmonic': 4.274358644806853e-15}
+Direct 3D source integration: {'time_samples': [40, 50, 55, 61, 64, 67, 70, 78, 87, 92], 'number_of_field_points': 90, 'h_interior_points': 42, 'X_max_error': 2.0605739337042905e-13, 'K_max_error': 3.0253577421035516e-15, 'metric_max_error': 1.033895191682177e-15, 'max_clock_and_range_error': {'52': 6.838973831690964e-14, '64': 3.108624468950438e-14}}
+6. Frequency-domain check
+free_O 8.531259275832185e-11 higher modes <= 1.8531e-20
+free_E 7.104463322838343e-11 higher modes <= 1.817e-20
+near_O 3.04385753407668e-11 higher modes <= 1.5798e-20
+near_E 5.210275560881149e-11 higher modes <= 1.817e-20
+far_O 1.432795052946267e-10 higher modes <= 2.9616e-20
+far_E 2.404595391640653e-10 higher modes <= 4.2508e-20
+causal_O 8.800213526597908e-11 higher modes <= 2.5463e-20
+causal_E 8.971346430775449e-11 higher modes <= 1.817e-20
+Central response harmonic tail 2.7039342e-50 lattice tail 1.5253568e-60 max relative lattice discrepancy 1.9940875892815666e-16
+Staggered rod vs characteristics: [{'cells': 768, 'largest_abs_error': 0.0009872334214984235, 'centre_of_mass_drift': 3.2103226327295786e-16}, {'cells': 1536, 'largest_abs_error': 0.00024607824574740533, 'centre_of_mass_drift': 7.20828200369746e-15}, {'cells': 3072, 'largest_abs_error': 6.147419283397682e-05, 'centre_of_mass_drift': 1.9964787924727407e-14}]
+5000 m/s: [np.float64(-6.431495855126217), np.float64(0.010112182050977941), np.float64(0.010099455999111346), np.float64(0.009973249745563337), np.float64(-0.010099455613752207), np.float64(-0.009973249366956528), np.float64(0.010099455999111346), np.float64(0.009973249745563337)]
+Independent BVP route inside all sixteen transform intervals. {'elastic': {'z': {'values': {'O': 58.61708216383395, 'E': 117.30883826356}, 'tolerance_difference': 6.551204023708124e-12}, '2z': {'values': {'O': 64.16042078333146, 'E': 128.48693380145073}, 'tolerance_difference': 5.684341886080801e-13}}, 'standard_linear_solid': {'z': {'values': {'O': 57.33862640070237, 'E': 114.76334022326228}, 'tolerance_difference': 1.878674993349705e-11}, '2z': {'values': {'O': 63.05327923389017, 'E': 126.29921593387294}, 'tolerance_difference': 8.242295734817162e-13}}, 'elastic_loaded': {'z': {'values': {'O': 48.81738645839612, 'E': 97.6378561925836}, 'tolerance_difference': 1.224222501150507e-08}, '2z': {'values': {'O': 63.733318988637485, 'E': 127.47417200723244}, 'tolerance_difference': 6.451131184803671e-09}}, 'standard_linear_solid_loaded': {'z': {'values': {'O': 49.48019080473579, 'E': 98.96426901194069}, 'tolerance_difference': 1.2082892908438225e-08}, '2z': {'values': {'O': 63.65229865893975, 'E': 127.3140036399331}, 'tolerance_difference': 6.4400325072710984e-09}}}
+Timing roots by quadrature (ns): {'50_O': [], '50_E': [3.527726697760839], '67_O': [78.02255415933932], '67_E': [6.309361325705367, 258.9642118993614]}
+7. Separate LP, smoothed controls and four histories
+single {'lower_phase_LP': 0.006642918782230197, 'difference_from_lower': 1.2301965002237125e-12, 'n': 45, 'first_u': 0.0, 'sampled_max': {'O': 0.006642932876068624, 'E': 0.006642937613108746}, 'sampled_min': {'O': -0.02714340157262063, 'E': -0.04194919482073667}, 'sampled_joint_peak': 0.006642937613108746, 'fractions': [0, 0.125, 0.5, 0.875], 'accel_upper_A_SI': 1.4739163028181692e-08, 'accel_upper_B_SI': 1.473921147039492e-08, 'max_speed_upper_A_SI': 1.4381514561282639e-19, 'four_history_residual': 8.881784197001252e-16}
+train {'lower_phase_LP': 0.00044792959618528063, 'difference_from_lower': 1.185280606302852e-12, 'n': 128, 'first_u': 0.5830078125, 'sampled_max': {'O': 0.0004479297655403114, 'E': 0.0004479296778767683}, 'sampled_min': {'O': -0.0038919168509430335, 'E': -0.00175927415691024}, 'sampled_joint_peak': 0.0004479297655403114, 'fractions': [0, 0.125, 0.5, 0.875], 'accel_upper_A_SI': 9.974651224603222e-10, 'accel_upper_B_SI': 9.975620068867743e-10, 'max_speed_upper_A_SI': 9.732603846107137e-21, 'four_history_residual': 2.220446049250313e-16}
+Ideal single-mode phase readout at u=67, free: {'shift_s': -1.5209703430481223e-35, 'phase_rad': -2.692648656497067e-20, 'photons_snr_one': 3.4481061737084e+38, 'probe_energy_J': 6.437477653921705e+19, 'ratio_to_total_mass_energy': 0.0007162659872479902}
+matched: source_checks.json
+matched: moments.json
+matched: lattice.json
+matched: witness.csv
+matched: rod_bounds.json
+matched: laplace_bounds.json
+matched: endpoint_limits.json
+matched: latency.json
+matched: peak_K1024.json
+matched: single_knots.csv.gz
+matched: train_knots.csv.gz
+matched: control_checks.json
+matched: laplace_bvp.json
+matched: latency_check.json
+matched: latency_curve.csv
+matched: metric_checks.json
+matched: replay.csv
+matched: response.json
+matched: rod_5000.csv
+matched: rod_checks.json
+matched: scales.json
+matched: single.csv
+matched: spectral_checks.json
+matched: spectrum.csv
+matched: train.csv
+matched: volume_checks.json
+Compared 26 artifacts. Floating files differing after EOL normalization: 0
+All selected internal tests passed. No hardware, physical realizability,
+independent peer review or faster-than-light travel is established.

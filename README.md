@@ -1,61 +1,69 @@
-# Astra-Fast-than-light-
-这是本人脑子抽抽让AI搞得论文，大概就是关于曲速引擎，星门一些神奇浪漫的东西/something really cool
+# Astra　端点约束下的单程光时与回波
 
----
+[中文论文 · PDF](output/pdf/Astra-fixed-distance-zh.pdf)　[Paper in English · PDF](output/pdf/Astra-fixed-distance-en.pdf)　[中文网页版](output/Astra-fixed-distance-zh.html)　[English HTML](output/Astra-fixed-distance-en.html)
 
-## Astra · 舰载引力波能让光早到吗？
+**能否只靠船上的局域引力源，让光在每个发射时刻都早到？** 本次研究追问的是，原先自由漂浮的两只钟改用位置补偿或弹性支撑以后，早到还保不保留。这里的“早到”是相对于同一初态、关闭动态源的对照实验。没有测到超光速，没有得到净推力或飞船航速。
 
-[中文论文 PDF](research/舰载引力波的累积记忆、航向光时与因果前沿.pdf) · [English paper PDF](research/Onboard-gravitational-waves-EN.pdf) · [复算指南 / Reproduction guide](REPRODUCE.md) · [English overview](#english-overview)
+这是[公开稿 f5e7f9a](https://github.com/well12321/Astra-Fast-than-light-/tree/f5e7f9abd30040e2002895777d5998cc6c35c3cc)的后续理论研究包。前稿的自由端点数值可复现。新稿改变测量装置，所以结论也有变化。论文及计算由 AI 辅助推导和整理，尚未经过独立同行评议。
 
-假设飞船沿途没有帮手，也没有提前铺好的航线。船上有一台能按指令改变内部应力的装置。启动它以后，飞船按预定的钟表读数发出一束光。另一轮实验里，装置始终关闭，飞船在相同的钟表读数发光。远处那只钟会在哪一轮先记下光的到达？
+## 先看问题，再选论文
 
-**在论文构造的弱场模型里，开机后发出的光可以早到。** 但要检验超光速，还得把发出第一条指令和准备波源的时间算进去。在共同外部初值、整体双曲、局域因果传播和几何唯一性等假设下，新指令及依赖它出发的飞船都无法越过原时空的首次传播前沿。
+| 我想知道 | 从这里开始 |
+|---|---|
+| 用一只钟做实验，为什么换个操作就会从早到变成晚到 | [主稿第 2、12、19、20 页](output/pdf/Astra-fixed-distance-zh.pdf)，共 28 页 |
+| 换掉整个波形，上界还成立吗？想提前 1 纳秒需要什么条件 | [补充稿第 3、4、15 页](echo_bound/output/pdf/Astra-echo-bounds-zh.pdf)，共 17 页 |
+| 飞船只能知道过去，控制器能预测到什么程度 | [补充稿第 11–13 页](echo_bound/output/Astra-echo-bounds-zh.html#p11)，比较事先已知与突然发生的变化 |
+| 如何核对数字、理想假设和反例 | [主稿复算](REPRODUCE.md) · [补充稿说明](echo_bound/README.md) · [外部复核清单](REVIEW.md) |
 
-### 一个可以自己算的反例
+最有约束力的结果来自两份稿件的结合。远端自由、近端完全消除两次实验的间距差时，回波只依赖这一次往返期间的潮汐场差。取下面的几何与总质量，若物质变化也不超过补充稿式 (13) 使用的 D 源幅度和空间包络，换波形或延长等待也不能使一阶回波差的绝对值超过约 **1.372 × 10⁻³³ 秒**。这项估计不适用于任意密度集中、间距失控或强引力情形。
 
-从飞船表面释放一个自由下落的标记器。以船体半径 *R* 为单位，在同一条零阶出射光线上比较三段光程。取论文第 12 页的 D 脉冲和延迟时 *u* = 75。表里是开机减去关机的一阶无量纲光时系数，负值表示早到。
+## 先看一个容易误会的结果
 
-| 光程 | 系数 | 相对关机时 |
-| --- | ---: | --- |
-| *R* → 8*R* | −1.9222285345464 | 早到 |
-| *R* → 16*R* | −1.9220831633157 | 早到 |
-| 8*R* → 16*R* | +0.0001453712307 | 晚到 |
+取半径 10 米、质量 100 万千克的指定物质源。两端初始半径分别是 10 米和 40 米。单次 D 是文中式 (10)–(12) 固定的一组源历史。发射时刻 u = 67，A 用自己的钟计量光往返时间。负号表示提前，正号表示延误。
 
-用第二行减去第一行，就得到第三行。两条从船边出发的总光程都提前了，最后一段却出现延迟。光路、钟速和端点运动都会影响读数。[查看精确值和计算输出](research/复算/结果/summary.json) 中的 `independent.segment`，或运行 [独立检验脚本](benchmark/check.py)。
+| 实验操作 | 回波时差系数 | 回波时差的近似值 |
+|---|---:|---:|
+| 两端都自由落体 | −6.438387 | −1.52 × 10⁻³⁵ 秒 |
+| 仅近端按时补偿 | −0.064159 | −1.52 × 10⁻³⁷ 秒 |
+| 改由远端补偿同一间距 | +0.288705 | +6.82 × 10⁻³⁷ 秒 |
+| 近端动作晚约 33.36 纳秒，间距允许偏离 | +0.245176 | +5.79 × 10⁻³⁷ 秒 |
 
-### 从哪里读起
+![图 5　近端动作延迟对回波时差系数的影响](manuscript/delay-zh.svg)
 
-| 想了解的问题 | 两版相同的 PDF 页码 |
-| --- | --- |
-| 有限大小的守恒物质源如何产生扰动？正能量条件约束谁？ | 第 2–4、24–25 页 |
-| 怎样让单程光时和单钟回波同时提前，并在操作后复原？ | 第 9–14 页，命题 4–7 |
-| 重复发射会积累什么？为什么正前方的横向记忆为零？ | 第 15–21 页，图 5、图 6 |
-| 怎样区分后发光束提前与首个信号越过因果前沿？ | 第 22–23 页，命题 11 |
+在这个发射时刻，近端动作只要延迟到约 **6.31 纳秒**，回波系数就第一次过零。约 258.96 纳秒时又反向过零。横轴单位是控制动作的延迟。光往返时差要把纵轴读数乘以 2.36234706017 × 10⁻³⁶ 秒。
 
-例子中的效应极小。对质量 10⁶ 千克、半径 10 米的规定源，32 个 D 脉冲在四光年处给出的单程变化约为 −1.395 × 10⁻³⁶ 秒。论文另算了 40 米处反射器的回波。四光年的往返时间远超该脉冲列的稳定时段。
+关闭动态源、只重放近端动作，可以复现回波系数中的 +6.374227。加上自由端点的 −6.438387，得到约 −0.064159，最后一位受表中舍入影响。四种对照及原始精度见 [replay.csv](results/replay.csv)。图表使用计算数据，未做实物实验。
 
-**研究状态**　这是一份由 AI 辅助完成的未署名理论研究稿，尚未经同行评议。主导能量条件检验针对给定的总物质源。光时采用一阶弱场计算，二阶结果只使用远区真空方程和文中列明的匹配条件。完整的非线性物质解、能源与执行器模型、实验验证仍待完成。本文没有证明超光速航行可行。
+## 可以相信到哪一层
 
-### 论文、程序和数据
+| 条件 | 在本文一阶模型内得到的结果 | 入口 |
+|---|---|---|
+| 只用近端，远端自由，消除相对间距变化 | 补偿动作唯一。对 D 源，两种读数都必须有提前和延误 | 第 7 节 |
+| 两端合作，固定间距且限时复原 | 单次 D 的联合正延误峰值即使经过理想优化，仍约为 1.57 × 10⁻³⁸ 秒 | 第 8–10 节 |
+| 自由端无附加质量的均匀线性杆 | 低频声速大于零并小于光速，满足命题 3 其余条件时，两种读数各至少两次变号 | 第 13–17 节 |
+| 端部加有限测试质量 | D 源的回波仍至少两次变号。单程在附录 D 的额外条件下可保证有正有负 | 附录 C、D |
+| 近端获得完整的因果源数据 | 在无未知外场的理想模型中可以计算补偿指令。处理延迟会使间距出现残差 | 第 18、19 节 |
 
-| 内容 | 文件 |
-| --- | --- |
-| 《舰载引力波的累积记忆、航向光时与因果前沿》 | [中文 PDF](research/舰载引力波的累积记忆、航向光时与因果前沿.pdf) · [可编辑 Word](research/舰载引力波的累积记忆、航向光时与因果前沿.docx) |
-| Gravitational memory, axial light travel times and causal fronts for a compact onboard source | [English PDF](research/Onboard-gravitational-waves-EN.pdf) · [Editable Word](research/Onboard-gravitational-waves-EN.docx) |
-| 主论文复算 | [计算代码](research/复算/) · [31 张数据表与汇总](research/复算/结果/) · [公式与程序对照](research/复算说明.md) |
-| 补充检验 | [学术背景与算例](benchmark/贡献评估与检验算例.md) · [GWMemory 对照代码](benchmark/gw_crosscheck.py) · [287 组合成波形的结果](benchmark/gw_cases.csv) |
-| 参考资料 | [BibTeX](research/参考文献.bib) · [文献与公式索引](research/文献与公式索引.csv) |
+固定间距控制的是开关两次历史间的固有距离差。它没有事先锁定回波时间。两端合作和机械杆均是有装置的短臂实验对照。只有近端补偿的情形没有给远端发出控制指令，反射器仍是测量所需的物体。
+
+**最重要的限制**　总源在给定一阶近似下通过了主导能量条件的充分检验。执行器、支架、探测光和供能系统都没有纳入一个闭合的引力与物质解。第一束能够携带新信息的信号仍受因果前沿限制。极小的时差系数未被证明可测。本文的优化量是正延误峰值，全文没有给出引擎最低能耗。
+
+## 按兴趣阅读
+
+- 快速理解实验可先看中文稿第 2、12、18、20 页。两版页码相同。
+- 核查推导可从第 7 页的式 (18)–(20) 和第 15 页的式 (31)–(33) 开始。文献关系、可推翻条件与下一步见 [复核笔记](REVIEW.md)。
+- [复算指南及数据字典](REPRODUCE.md) 给出不联网的复算路径、软件版本、文件和单位。只读论文无需安装依赖。
+- [中文版源稿](manuscript/zh.md) 和 [English source](manuscript/en.md) 保留全部公式。PDF 与 HTML 使用同一套版式。浏览器需支持 MathML。
+- 原稿参考曲线保存在 [input](input/published_dual_curve.csv)，主稿的 26 份结果在 [results](results/)，计算程序在 [reproduction](reproduction/)。
+
+补充稿另有 [6 份结果](echo_bound/data/) 及[计算程序](echo_bound/code/)。四份论文各有独立的 PDF、网页、源稿和可重建图表。每种语言共 45 页，100 个编号公式。
 
 ## English overview
 
-**Can an onboard source change the arrival time of a light pulse?** Imagine repeating the same experiment twice. A clock released at the spacecraft’s surface emits light at a prescribed proper time. In one run the craft activates a compact source. In the other the source remains at rest. A distant clock records the arrival in each run.
+[Main article](output/pdf/Astra-fixed-distance-en.pdf) · [Supplement on concentration and lag](echo_bound/output/pdf/Astra-echo-bounds-en.pdf) · [Supplement in HTML](echo_bound/output/Astra-echo-bounds-en.html) · [Supplement data and code](echo_bound/README.md)
 
-In this weak-field model, a later pulse can arrive earlier in the driven run. Page 12 gives a test anyone can check. At the same zeroth-order retarded time, the shifts from the surface to eight and sixteen radii are both negative. Subtracting the first from the second gives **a positive delay on the outer segment**. The three dimensionless coefficients appear in the table above. They include changes in the light path, clock rates and endpoint motion.
+The supplement gives waveform-independent bounds for a specified matter class, examples showing why concentration matters, and a worst-case timing result for unannounced changes. Its sharpness statements refer to first-order coefficients and are subject to external review.
 
-For a first-arrival test the clock starts at the decision to act. Under the causal and initial-data assumptions of Proposition 11, neither a new command nor a craft whose departure depends on it can overtake the original causal front. The study establishes no faster-than-light capability.
+This package compares freely falling clocks, actively maintained separation and a passive elastic support on the same radial optical path. A clock advance is defined relative to a matched history with the dynamic perturbation off. The first-order effect can change sign when a controlled endpoint changes, or when a command is delayed. The paper gives deterministic peak enclosures, passive-support sign tests, a retarded-volume calculation and timing examples with finite end masses.
 
-- [Read the complete English manuscript](research/Onboard-gravitational-waves-EN.pdf) or [download the editable equations](research/Onboard-gravitational-waves-EN.docx). Both language editions share the same page and equation numbers.
-- [Reproduce the calculations](REPRODUCE.md) and inspect the [reference outputs](research/复算/结果/). The main computation generates 31 CSV tables and a JSON summary.
-- [Compare synthetic waveforms with GWMemory](benchmark/gw_crosscheck.py). For pure quadrupole input, truncating the **output** at degree 2 can give an apparent bound violation. The full output through degree 4 agrees with the reference integrals to within 9.44 × 10⁻¹⁶ in the 287 supplied cases.
-
-This unsigned, AI-assisted theoretical manuscript has not been peer reviewed. The dominant energy condition is checked for the prescribed total matter source. Light times are first-order results. The second-order treatment uses far-zone vacuum balance laws and stated matching assumptions. A fully coupled nonlinear source, practical onboard control and experimental verification remain open.
+The calculation is conditional on a prescribed source, test bodies and linearized gravity. It provides no experimental evidence of a drive, superluminal information transfer or feasible sensitivity. The code and the manuscripts have not undergone independent peer review. See [reproduction instructions](REPRODUCE.md) and [review notes](REVIEW.md).
